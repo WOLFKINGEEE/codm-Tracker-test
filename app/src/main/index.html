@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CODM Hub</title>
+<meta name="claude:search" content="Call of Duty Mobile companion app with a weapon meta tier list (S to F) for multiplayer and battle royale, best loadouts with copyable codes, weapon stats, a camo progress tracker, patch notes, search, accent themes, bouncy animations and UI sounds. Similar to a meta and loadout hub.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#0e1113;--card:#161b1e;--card2:#1d2327;--tx:#f2f5f3;--sub:#8b979d;--line:#262e33;--ac:#8bd34a;--on:#0b1006;--r:16px;--bounce:cubic-bezier(.34,1.7,.5,1);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+:root[data-mode="light"]{--bg:#eef1ee;--card:#fff;--card2:#f1f4f1;--tx:#10160f;--sub:#5d6a62;--line:#dbe1dc;color-scheme:light}
+:root[data-acc="gold"]{--ac:#f7d84a}:root[data-acc="purple"]{--ac:#b57bff}:root[data-acc="blue"]{--ac:#4da8ff}
+@media (prefers-color-scheme:light){:root:not([data-mode]){--bg:#eef1ee;--card:#fff;--card2:#f1f4f1;--tx:#10160f;--sub:#5d6a62;--line:#dbe1dc}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 "Poppins",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:600px;margin:0 auto;padding:0 14px 130px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;transition:transform .35s var(--bounce),background .2s,border-color .2s,color .2s}
+button:active{transform:scale(.9)}
+h1{font-size:26px;margin:16px 0 2px;letter-spacing:-.5px}h1 span{color:var(--ac)}
+.sub{color:var(--sub);font-size:13px;margin:0 0 12px}
+.srch{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 14px;height:44px;transition:border-color .2s,transform .35s var(--bounce)}
+.srch:focus-within{border-color:var(--ac);transform:scale(1.015)}
+.srch input{flex:1;background:none;border:0;outline:0;color:var(--tx);font:inherit;min-width:0}
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;margin:12px 0}
+.seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:var(--ac);border-radius:999px;transition:transform .45s var(--bounce)}
+.seg[data-v="BR"] i{transform:translateX(100%)}
+.seg button{position:relative;z-index:1;padding:9px 0;font-weight:600;font-size:13px;letter-spacing:.5px;color:var(--sub)}
+.seg button.on{color:var(--on)}
+.pills{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 14px 10px;margin:0 -14px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 28px),transparent)}
+.pills::-webkit-scrollbar{display:none}
+.pill{flex:none;scroll-snap-align:start;padding:8px 16px;border-radius:999px;border:1px solid var(--line);color:var(--sub);background:var(--card);font-size:14px;white-space:nowrap}
+.pill.on{border-color:var(--ac);color:var(--tx);background:var(--card2)}
+.row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;margin-top:8px;animation:pop .5s var(--bounce) both}
+.row:active{transform:scale(.97)}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+.ico{width:58px;height:40px;border-radius:10px;background:var(--card2);color:var(--sub);display:flex;align-items:center;justify-content:center;flex:none}
+.ico svg{width:40px;height:20px}
+.nm{flex:1;min-width:0}.nm b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nm small{color:var(--sub);font-size:12px}
+.new{background:var(--ac);color:var(--on);font-size:10px;font-weight:700;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:2px}
+.tier{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;color:#10140d;flex:none}
+.tS{background:#ff5a6e}.tA{background:#ff9f43}.tB{background:#f7d84a}.tC{background:#8bd34a}.tF{background:#7b8794}.t_{background:var(--card2);color:var(--sub)}
+.h2{font-size:12px;letter-spacing:2px;color:var(--ac);margin:18px 0 0;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-top:10px;animation:pop .5s var(--bounce) both}
+.note{color:var(--sub);font-size:12px;margin:10px 0}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:10px;padding:0 14px calc(14px + env(safe-area-inset-bottom,0px));pointer-events:none}
+.nav>*{pointer-events:auto}
+.bar{display:flex;gap:2px;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:6px}
+.bar button,.hub{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 14px;border-radius:999px;color:var(--sub);font-size:12px}
+.bar button i,.hub i{font-style:normal;font-size:18px}
+.bar button.on{background:var(--card2);color:var(--ac)}
+.hub{background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);backdrop-filter:blur(14px);width:66px;height:66px;justify-content:center}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .3s;z-index:5}
+.ov.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:600px;max-height:88vh;overflow-y:auto;background:var(--bg);border:1px solid var(--line);border-radius:24px 24px 0 0;padding:18px 16px calc(24px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .55s var(--bounce);z-index:6}
+.sheet.on{transform:none}
+.sh{display:flex;align-items:center;gap:12px}.sh h2{margin:0;font-size:22px;flex:1}
+.x{width:36px;height:36px;border-radius:50%;background:var(--card2)}
+.slot{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.slot span{color:var(--sub)}.slot b{font-weight:500;text-align:right}
+.code{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 8px 8px 14px;margin-top:12px;font-family:ui-monospace,Menlo,monospace;color:var(--ac)}
+.cta{background:var(--ac);color:var(--on);border-radius:12px;padding:10px 16px;font-weight:700}
+.sty{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:10px;margin-top:8px;font-size:13px;color:var(--sub)}
+input[type=range]{width:100%;accent-color:var(--ac)}
+textarea,.in{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--tx);font:inherit;padding:10px;margin-top:8px}
+.swc{display:flex;gap:12px;margin-top:10px}.sw{width:44px;height:44px;border-radius:50%;border:3px solid transparent}.sw.on{border-color:var(--tx)}
+.st{display:flex;align-items:center;gap:10px;margin-top:10px}.sw2{width:34px;height:34px;border-radius:8px;flex:none}
+.g0{background:linear-gradient(135deg,#f9e08a,#b8860b 60%,#f6d365)}.g1{background:linear-gradient(135deg,#fff,#9aa5b1 55%,#e9edf1)}.g2{background:repeating-linear-gradient(115deg,#1f5fd1 0 6px,#d9542b 6px 11px,#2a6fe0 11px 16px)}.g3{background:radial-gradient(circle at 50% 50%,#d8d4ff 0 3px,#e2c24a 3.5px 7px)}
+.st .lb{flex:1;font-size:14px}.st.ok .lb{color:var(--ac);font-weight:600}.st.lk{opacity:.4}
+.st button{background:var(--card2);border-radius:10px;width:34px;height:34px}
+.st input{width:54px;background:var(--card2);border:1px solid var(--line);border-radius:10px;color:var(--tx);padding:6px;font:inherit}
+.up{color:#6fcf4f;font-weight:700}.dn{color:#ff6b6b;font-weight:700}
+.empty{color:var(--sub);text-align:center;padding:30px 0}
+:root[data-rm] *{animation:none!important;transition-duration:.01s!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.ph{display:flex;align-items:center;gap:10px;margin-top:6px}.pt{background:#f7d84a;color:#10140d;font-weight:800;letter-spacing:1px;font-size:12px;padding:8px 18px 8px 12px;clip-path:polygon(0 0,100% 0,92% 100%,0 100%)}.pn{flex:1;font-weight:700;font-size:12px;letter-spacing:1px;color:var(--sub)}.pc{font-weight:700}
+.pb{display:flex;gap:3px;margin:8px 0 14px}.pb i{flex:1;height:3px;background:var(--line);border-radius:2px;transition:background .3s}.pb i.on{background:#f7d84a}
+.tg{display:inline-block;font-weight:800;font-size:11px;letter-spacing:1px;padding:3px 10px;border-radius:3px;color:#0b1006}.tg.buff{background:#59c36a}.tg.nerf{background:#ff6b6b}
+.pw{font-size:38px;font-weight:800;line-height:1.05;margin:10px 0 14px;letter-spacing:-1px;text-transform:uppercase;word-break:break-word}
+.pr{background:var(--card);border:1px solid var(--line);padding:12px 14px;margin-top:8px;border-radius:6px;animation:pop .45s var(--bounce) both}
+.pl{font-size:17px}.from{color:var(--sub)}.pd{color:var(--sub);font-size:13px;margin:4px 0 8px}
+.ef{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:1px;color:var(--sub);font-weight:700}.bx{display:flex;gap:2px;flex:1}.bx i{flex:1;height:8px;border:1px solid var(--line)}
+.pnav{display:flex;gap:10px;margin-top:14px}.pnav button{flex:1;background:var(--card2);border-radius:12px;padding:12px}
+.top{display:flex;align-items:center;justify-content:space-between}.gear{width:42px;height:42px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:19px;margin-top:10px}
+.hub.on{color:var(--ac)}
+.pf-h{display:flex;align-items:center;gap:16px;margin-top:8px}.av{position:relative;width:84px;height:84px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700;color:var(--ac);cursor:pointer;flex:none}.av img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.cam{position:absolute;right:-2px;bottom:-2px;width:28px;height:28px;border-radius:50%;background:var(--ac);color:var(--on);font-size:18px;font-style:normal;font-weight:700;display:flex;align-items:center;justify-content:center;border:3px solid var(--bg)}
+.pf-n{font-size:26px;font-weight:700;letter-spacing:-.5px;word-break:break-all}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;align-items:center}.chips span{background:var(--card2);border-radius:10px;padding:6px 12px;font-size:14px}
+.wide{width:100%;padding:16px;font-size:17px;border-radius:999px;margin-bottom:6px}
+.lbl{display:block;color:var(--sub);font-size:14px;margin:18px 0 0}
+.og{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.og button{border:1px solid var(--line);border-radius:14px;padding:16px;text-align:left;font-weight:600;font-size:16px;background:var(--card)}.og button.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
+textarea[readonly]{margin-top:12px}
+</style>
+</head>
+<body>
+<div class="top"><h1>CODM <span>Hub</span></h1><button class="gear" data-a="settings" aria-label="Settings">⚙</button></div>
+<p class="sub" id="sub"></p>
+<div class="srch" id="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--sub)"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" placeholder="Search weapons" autocomplete="off"></div>
+<div class="seg" id="seg" data-v="MP"><i></i><button data-a="mode" data-v="MP" class="on">Multiplayer</button><button data-a="mode" data-v="BR">Battle Royale</button></div>
+<div class="pills" id="pills"></div>
+<div id="list"></div>
+<div class="nav"><div class="bar" id="bar"><button data-a="view" data-v="meta" class="on"><i>◆</i>Meta</button><button data-a="view" data-v="camos"><i>◧</i>Camos</button><button data-a="view" data-v="patch"><i>✦</i>Patch</button></div><button class="hub" data-a="view" data-v="profile"><i>☺</i>Profile</button></div>
+<div class="ov" id="ov" data-a="close"></div>
+<div class="sheet" id="sheet"></div>
+<script>
+var CATS=[["Assault Rifles","Type 25","M16","AK117","AK-47","ASM10","M4","BK57","LK24","ICR-1","Man-O-War","KN-44","HBRa3","HVK-30","DR-H","Peacekeeper MK2","FR .556","AS VAL","CR-56 AMAX","M13","Swordfish","Kilo 141","Oden","Krig 6","EM2","Maddox","FFAR 1","Grau 5.56","Groza","Type 19","BP50","XM4","Vargo-S","RAM-7","Lachmann-556","BAL-27","ISO Hemlock","Cronen Squall","Grav"],["SMG","RUS-79U","Chicom","PDW-57","Razorback","MSMC","HG 40","Pharo","GKS","LAG 53","Cordite","QQ9","Fennec","AGR 556","QXR","PP19 Bizon","MX9","CBR4","PPSh-41","MAC-10","KSP 45","Switchblade X9","LAPA","OTs 9","Striker 45","CX-9","TEC-9","ISO","USS 9","VMP","Sten","LC10","FSS Hurricane","Static-HV"],["LMG","S36","UL736","RPD","M4LMG","Chopper","Holger 26","Hades","PKM","Dingo","Bruen MK9","MG42","RAAL MG","MG 82","DP-27"],["Sniper","XPR-50","Arctic .50","M21 EBR","DL Q33","Locus","NA-45","Outlaw","Rytec AMR","SVD","Koshka","ZRG 20mm","HDR","LW3-Tundra","3-Line Rifle","Signal 50"],["Marksman","Kilo Bolt-Action","SKS","SP-R 208","MK2","Type 63","M1 Garand","SO-14"],["Shotgun","HS2126","BY15","HS0405","Striker","KRM-262","Echo","R9-0","JAK-12","Argus","VLK Rogue","Einhorn Revolving","MX Guardian"],["Pistol","J358","MW11",".50 GS","Renetti","Shorty","Crossbow","L-CAR 9","Dobvra","Nail Gun","Machine Pistol"],["Launcher","FHJ-18","SMRS","Thumper","D13 Sector"],["Melee","Knife","Axe","Shovel","Baseball Bat","Nunchucks","Katana","Prizefighters","Wrench","Sickle","Machete","Kali Sticks","Butterfly Knife","Sai","Ballistic Knife","Spear"]];
+var NEWW=[]; /* add names of new weapons here to show the NEW label */
+var DEF={"MP|Renetti":{a:"Muzzle: MIP Light Flash Guard\nBarrel: OWC Ranger\nStock: Folding Stock\nLaser: RTC Laser 1mW",code:"Renetti-1E2C4A6A7A",by:"@shafi"}};
+var DEFT={"MP|Renetti":"S","MP|QQ9":"S","MP|PP19 Bizon":"S","MP|CBR4":"S","MP|RUS-79U":"A","MP|GKS":"A","MP|Man-O-War":"A","MP|Type 25":"B","MP|MSMC":"B","MP|PDW-57":"B","MP|Chopper":"B","MP|XPR-50":"C","MP|SP-R 208":"C","MP|M21 EBR":"F","MP|NA-45":"F","MP|FR .556":"F"};
+var STAGES=["Gold","Platinum","Damascus","Diamond"];
+var META=[["Season 11 2026",[["up","LAPA: leg multiplier 0.9x → 1x"],["up","LAPA: initial damage range 10m → 13m, second range 20m → 25m, third range 30m → 36m"],["up","LAPA MIP Flashguard: −15% ADS spread"],["up","DP27, GKS, QQ9, HBR3 also buffed (numbers not found)"],["dn","Static-HV and Nail Gun nerfed (numbers not found)"]]],["Older reports: S1 2026 (Frozen Abyss)",[["up","KN-44: damage 29-24-19 → 29-24-21, lower arm 1.15x → 1.2x"],["dn","XM4: hit flinch 0.6 → 0.9, Serpent Wrap flinch reduction −50% → −15%"]]],["S2 2026 (Lunar Charge), leaked and pending official",[["dn","Striker: leg multiplier 1x → 0.9x"],["up","Striker Akimbo: damage 26-20-17 → 26-22-20-17, hipfire spread 160(130) → 140(110)"],["up","FR .556 faster ADS; MW11, Holger 26, QQ9, Kilo 141 buffed (numbers not listed)"]]],["Older report (season unclear)",[["dn","Static-HV: third-range damage 19 → 18, second range 14m → 13.5m"],["up","Claw: initial damage range 10m → 12m"]]]];
+var STATN=["Damage","Range","Fire rate","Mobility","Accuracy","Control"];
+var S={};try{S=JSON.parse(localStorage.getItem("codmhub"))||{}}catch(e){}
+S.m=S.m||"MP";S.acc=S.acc||"lime";S.md=S.md||"dark";if(S.snd===undefined)S.snd=true;
+["tier","lo","st","p","t","g"].forEach(function(k){S[k]=S[k]||{}});S.prof=S.prof||{mode:"MP",ver:"Global",reg:"",codes:[]};
+function save(){try{localStorage.setItem("codmhub",JSON.stringify(S))}catch(e){}}
+var R=document.documentElement;
+function theme(){R.setAttribute("data-acc",S.acc);R.setAttribute("data-mode",S.md);if(S.rm)R.setAttribute("data-rm","");else R.removeAttribute("data-rm")}
+theme();
+var AC=null;
+function snd(k){if(!S.snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime,f={tap:520,open:380,close:300,ok:660}[k]||500;o.type="sine";o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(k=="close"?f*.7:f*1.5,t+.09);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.07,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.14);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.16)}catch(e){}}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+var view="meta",cat=-1,q="",ALL=[],DBW=[],DB=null,OWNER=false,AS=null,LO={},edT="",edImg="";
+function rebuild(){ALL=[];CATS.forEach(function(c,ci){for(var i=1;i<c.length;i++)ALL.push({n:c[i],c:ci})});DBW.forEach(function(w){if(!ALL.some(function(a){return a.n==w.n}))ALL.push(w)})}
+rebuild();
+function slug(x){return x.replace(/[^A-Za-z0-9]+/g,"_")}
+function tier(n,m){var l=LO[m+"|"+n];return(l&&l.t)||DEFT[m+"|"+n]||"_"}
+var SIL='<svg viewBox="0 0 48 24"><path d="M2 8h30l4-3h8v5h-6l-2 4h-6l-1 8h-6l1-8H2z" fill="currentColor"/></svg>';
+function filt(){var s=q.trim().toLowerCase();return ALL.filter(function(w){return(cat<0||w.c==cat)&&(!s||w.n.toLowerCase().indexOf(s)>=0)})}
+function pills(){var h='<button class="pill'+(cat<0?' on':'')+'" data-a="cat" data-v="-1">All</button>';CATS.forEach(function(c,i){h+='<button class="pill'+(cat==i?' on':'')+'" data-a="cat" data-v="'+i+'">'+c[0]+'</button>'});document.getElementById("pills").innerHTML=h}
+function lo(n,m){return LO[m+"|"+n]||DEF[m+"|"+n]||null}
+function metaList(){var L=filt(),o={S:0,A:1,B:2,C:3,F:4,_:5};L.sort(function(a,b){return o[tier(a.n,S.m)]-o[tier(b.n,S.m)]||a.c-b.c});
+ if(!L.length)return'<div class="empty">No weapons match</div>';
+ var h='<p class="note">Multiplayer tiers from community Season 11 lists are provisional. The rest start unrated. Open a weapon to set its tier and add its loadout for '+(S.m=="MP"?"Multiplayer":"Battle Royale")+'.</p>';
+ L.forEach(function(w,i){var t=tier(w.n,S.m);h+='<button class="row" style="animation-delay:'+Math.min(i,12)*30+'ms" data-a="open" data-n="'+esc(w.n)+'"><span class="ico">'+SIL+'</span><span class="nm"><b>'+esc(w.n)+(NEWW.indexOf(w.n)>=0?'<span class="new">NEW</span>':'')+'</b><small>'+CATS[w.c][0]+(lo(w.n,S.m)?' · loadout saved':'')+'</small></span><span class="tier t'+t+'">'+(t=="_"?"?":t)+'</span></button>'});return h+addCard()}
+function key(w,i){return S.m+"|"+w+"|"+i}
+function cur(w,i){return S.p[key(w,i)]||0}
+function tgt(w,i){var o=S.t[key(w,i)];if(o)return o;if(i==3)return dia(w)[0];return 10}
+function dia(n){var x=ALL.filter(function(a){return a.n==n})[0],c=x?x.c:0,t=[150,120,120,120,100,120,80,100,500][c]||120;if(n=="LAG 53")t=150;if(n=="FHJ-18"||n=="SMRS")return[100,"Destroy 100 UAVs"];if(c==8)return[500,"Get 500 kills"];return[t,"Get 10 kills in a completed match "+t+" times"]}
+function done(w,i){return cur(w,i)>=tgt(w,i)}
+function gold(n){return !!S.g[S.m+"|"+n]}
+function inCat(c){return ALL.filter(function(w){return w.c==c})}
+function nGold(L){return L.filter(function(w){return gold(w.n)}).length}
+function catGold(c){var L=inCat(c);return L.length>0&&nGold(L)==L.length}
+function allGold(){return ALL.length>0&&nGold(ALL)==ALL.length}
+function pre(w){return gold(w.n)}
+function crow(cls,lab,st,extra){return '<div class="st '+st+'"><span class="sw2 '+cls+'"></span><span class="lb">'+lab+'</span>'+(extra||"")+'</div>'}
+function camoList(){var L=filt();if(!L.length)return'<div class="empty">No weapons match</div>';
+ var h='<div class="card">'+crow("g2","Damascus · "+nGold(ALL)+"/"+ALL.length+" guns have Gold",allGold()?"ok":"lk")+'</div><p class="note">Gold: tap Mark once you have finished the completionist camos. Platinum unlocks for a category when every gun in it has Gold. Damascus unlocks when every gun has Gold. Diamond needs Gold on that gun first, and its task is shown under it. Tracked separately for each mode.</p>';
+ var last=-1;
+ L.forEach(function(w,wi){
+  if(w.c!=last){last=w.c;var cl=inCat(w.c);h+='<div class="h2">'+CATS[w.c][0].toUpperCase()+' · PLATINUM '+(catGold(w.c)?'UNLOCKED':nGold(cl)+'/'+cl.length+' GOLD')+'</div>'}
+  var g=gold(w.n),p=catGold(w.c),d=allGold(),o=pre(w),dn=o&&done(w.n,3),n=(g?1:0)+(p?1:0)+(d?1:0)+(dn?1:0),nm=esc(w.n);
+  h+='<div class="card" style="animation-delay:'+Math.min(wi,10)*30+'ms"><b>'+nm+'</b> <small style="color:var(--sub)">'+n+'/4</small>'
+   +crow("g0","Gold · "+(g?"unlocked":"not yet"),g?"ok":"",'<button data-a="gold" data-n="'+nm+'">'+(g?"✓":"Mark")+'</button>')
+   +crow("g1","Platinum · "+(p?"unlocked":"locked"),p?"ok":"lk")
+   +crow("g2","Damascus · "+(d?"unlocked":"locked"),d?"ok":"lk")
+   +crow("g3","Diamond · "+(!o?"needs Gold on this gun":dn?"unlocked":cur(w.n,3)+"/"+tgt(w.n,3)),dn?"ok":(o?"":"lk"),o?'<button data-a="dec" data-n="'+nm+'" data-i="3">−</button><button data-a="inc" data-n="'+nm+'" data-i="3">+</button><input type="number" min="1" data-a="tgt" data-n="'+nm+'" data-i="3" value="'+tgt(w.n,3)+'" aria-label="Target">':"")
+   +(o&&!dn?'<p class="note" style="margin:6px 0 0">'+esc(dia(w.n)[1])+'</p>':'')+'</div>'});
+ return h}
+var PATCH=[
+{k:"buff",n:"LAPA",c:[["Leg multi","0.9x","1x","Damage multiplier on leg hits. Legshots now hurt as much as body shots."],["Initial dmg range","10m","13m","How far bullets keep full damage."],["2nd dmg range","20m","25m","Distance where damage drops to the second tier."],["3rd dmg range","30m","36m","Distance where damage drops to the third tier."]]},
+{k:"buff",n:"LAPA MIP Flashguard",c:[["ADS spread","","−15%","Less bullet spread while aiming down sights."]]},
+{k:"buff",n:"DP-27",c:[["Buffed","","Details pending","Reported as buffed. The exact numbers aren’t added yet."]]},
+{k:"buff",n:"GKS",c:[["Buffed","","Details pending","Reported as buffed. The exact numbers aren’t added yet."]]},
+{k:"buff",n:"QQ9",c:[["Buffed","","Details pending","Reported as buffed. The exact numbers aren’t added yet."]]},
+{k:"buff",n:"HBR3",c:[["Buffed","","Details pending","Reported as buffed. The exact numbers aren’t added yet."]]},
+{k:"nerf",n:"Static-HV",c:[["Nerfed","","Details pending","Reported as nerfed. The exact numbers aren’t added yet."]]},
+{k:"nerf",n:"Nail Gun",c:[["Nerfed","","Details pending","Reported as nerfed. The exact numbers aren’t added yet."]]}];
+var pi=0,HAS=!!(window.claude&&window.claude.use),SEED={};
+function imgSrc(i){return String(i).indexOf("data:")==0?i:"/_blob/"+i}
+function pad(x){return(x<10?"0":"")+x}
+function patch(){var n=PATCH.length,e=PATCH[pi],up=e.k=="buff",h='<div class="ph"><span class="pt">PATCH NOTES</span><span class="pn">SEASON 11 2026</span><span class="pc">'+pad(pi+1)+' / '+pad(n)+'</span></div><div class="pb">';
+ for(var i=0;i<n;i++)h+='<i class="'+(i<=pi?'on':'')+'"></i>';
+ h+='</div><span class="tg '+e.k+'">'+(up?"BUFF":"NERF")+'</span><div class="pw">'+esc(e.n)+'</div>';
+ e.c.forEach(function(r,i){h+='<div class="pr" style="animation-delay:'+i*60+'ms"><div class="pl"><span class="'+(up?"up":"dn")+'">'+(up?"▲":"▼")+'</span> <b>'+esc(r[0])+'</b> '+(r[1]?'<span class="from">'+esc(r[1])+'</span> → ':'')+'<span class="'+(up?"up":"dn")+'">'+esc(r[2])+'</span></div><div class="pd">'+esc(r[3])+'</div><div class="ef"><span>EFFECTIVENESS</span><span class="bx">'+'<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>'+'</span><span>NOT RATED</span></div></div>'});
+ return h+'<div class="pnav"><button data-a="pnp">‹ Prev</button><button data-a="pnn">Next ›</button></div><p class="note">Swipe or use the buttons. Descriptions are plain explanations written for this app, not official text.</p>'}
+var VERS=["Global","China","Garena","Other"],MODES=[["MP","Multiplayer"],["BR","Battle Royale"],["DMZ","DMZ"],["ZM","Zombies"]],REGS=["North America","South America","Europe","Asia","Australia","Africa"];
+function shrink(f,mx,q){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var m=Math.min(1,mx/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*m;c.height=im.height*m;c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",q))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(f)})}
+function pfield(l,k,ph,mode){return'<label class="lbl">'+l+'</label><input class="in" data-a="pf" data-k="'+k+'" placeholder="'+ph+'" value="'+esc(S.prof[k]||"")+'"'+(mode?' inputmode="'+mode+'"':'')+' autocomplete="off">'}
+function popts(l,k,list){var h='<label class="lbl">'+l+'</label><div class="og">';list.forEach(function(o){var v=o.push?o[0]:o,t=o.push?o[1]:o;h+='<button data-a="popt" data-k="'+k+'" data-v="'+esc(v)+'" class="'+(S.prof[k]==v?'on':'')+'">'+esc(t)+'</button>'});return h+'</div>'}
+function profile(){var P=S.prof,nm=(P.name||"Player").replace(/^@/,""),mn="";MODES.forEach(function(m){if(m[0]==P.mode)mn=m[1]});
+ var h='<div class="pf-h"><label class="av">'+(P.pic?'<img src="'+esc(P.pic)+'" alt="">':'<span>'+esc(nm.charAt(0).toUpperCase())+'</span>')+'<input type="file" id="pic" accept="image/*" hidden><i class="cam">+</i></label><div><div class="pf-n">@'+esc(nm)+'</div><div class="note" style="margin:2px 0">Saved on this device</div></div></div>';
+ h+='<div class="chips"><span>'+esc(P.ver||"Global")+'</span><span>'+esc(mn)+'</span>'+(P.reg?'<span>'+esc(P.reg)+'</span>':'')+'<button class="pill" data-a="pshare">Share</button></div>';
+ h+='<button class="cta wide" id="psv" data-a="psave">Save profile</button><div class="card">';
+ h+=pfield("Username","name","Your name")+pfield("Player UID","uid","e.g. 6743512098765432","numeric")+'<p class="note" style="margin:6px 0 0">Your Call of Duty: Mobile UID, shown on your in-game profile. Numbers only.</p>'+pfield("Device · controls","dev","e.g. iPad · 4-finger claw");
+ h+=popts("Primary mode (sets your default feed)","mode",MODES)+popts("Game version","ver",VERS)+popts("Region","reg",REGS);
+ h+='<div class="h2" style="margin-top:22px">YOUR CODES</div>'+pfield("Main loadout code","main","Paste your main loadout code")+pfield("Sensitivity code","sens","Paste your sensitivity code")+pfield("HUD code","hud","Paste your HUD code");
+ h+='<div class="h2" style="margin-top:22px">SAVED LOADOUT CODES</div>';
+ (P.codes||[]).forEach(function(c,i){h+='<div class="slot"><span>'+esc(c.l)+'</span><b style="display:flex;gap:6px;align-items:center;font-family:ui-monospace,Menlo,monospace;font-size:12px">'+esc(c.c)+'<button class="cta" style="padding:6px 10px" data-a="copy" data-v="'+esc(c.c)+'">Copy</button><button class="x" style="width:30px;height:30px" data-a="pdel" data-i="'+i+'" aria-label="Delete">✕</button></b></div>'});
+ h+='<input class="in" id="cl" placeholder="Label, e.g. Renetti MP"><input class="in" id="cc" placeholder="Code"><div style="margin-top:10px"><button class="cta" data-a="padd">Add code</button></div>';
+ h+='</div><p class="note">No account or password is needed. Your profile is stored on this device only, so use Share to send it to someone.</p>';return h}
+function localDB(){var docs={},k,st={};for(k in SEED)docs[k]=SEED[k];try{st=JSON.parse(localStorage.getItem("codm_docs"))||{}}catch(e){}for(k in st)docs[k]=st[k];var subs=[];
+ function list(c){return Object.keys(docs).filter(function(k){return k.indexOf(c+"/")==0}).map(function(k){var v=docs[k];return{id:k,data:function(){return v}}})}
+ function fire(){subs.forEach(function(x){x.f({docs:list(x.c)})})}
+ return{doc:function(p){return{set:function(d){docs[p]=d;var o={};Object.keys(docs).forEach(function(k){if(JSON.stringify(SEED[k])!=JSON.stringify(docs[k]))o[k]=docs[k]});try{localStorage.setItem("codm_docs",JSON.stringify(o))}catch(e){return Promise.reject(e)}fire();return Promise.resolve()}}},
+  collection:function(c){return{onSnapshot:function(f){subs.push({c:c,f:f});f({docs:list(c)});return function(){}}}}}}
+var localAS={upload:function(f){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var m=Math.min(1,700/im.width),c=document.createElement("canvas");c.width=im.width*m;c.height=im.height*m;c.getContext("2d").drawImage(im,0,0,c.width,c.height);res({id:c.toDataURL("image/jpeg",.6)})};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(f)})}};
+function pinUI(){if(OWNER)return'<div class="h2">OWNER</div><p class="note">Editing is unlocked on this device.</p><div class="slot"><span>Export loadouts</span><button class="cta" data-a="exp">Export</button></div><div class="slot"><span>Lock editing</span><button class="cta" data-a="lock">Lock</button></div>';
+ return'<div class="h2">OWNER</div><input class="in" id="pin" type="password" inputmode="numeric" placeholder="'+(S.pin?"Enter PIN":"Set a PIN")+'"><div style="margin-top:8px"><button class="cta" data-a="unlock">'+(S.pin?"Unlock editing":"Set PIN")+'</button></div>'}
+function render(){var y=scrollY;document.getElementById("sub").textContent=view=="meta"?"Weapon tiers and best loadouts":view=="camos"?"Camo progress tracker":view=="profile"?"Your player profile":"Buffs and nerfs";
+ document.getElementById("srch").style.display=(view=="patch"||view=="profile")?"none":"flex";document.getElementById("seg").style.display=(view=="patch"||view=="profile")?"none":"grid";document.getElementById("pills").style.display=(view=="patch"||view=="profile")?"none":"flex";
+ var seg=document.getElementById("seg");seg.setAttribute("data-v",S.m);[].forEach.call(seg.querySelectorAll("button"),function(b){b.className=b.getAttribute("data-v")==S.m?"on":""});
+ [].forEach.call(document.querySelectorAll("#bar button"),function(b){b.className=b.getAttribute("data-v")==view?"on":""});
+ document.querySelector(".hub").className="hub"+(view=="profile"?" on":"");pills();document.getElementById("list").innerHTML=view=="meta"?metaList():view=="camos"?camoList():view=="profile"?profile():patch();scrollTo(0,y)}
+function parseLO(t){var o=[];t.split("\n").forEach(function(r){r=r.trim();if(!r)return;var x=r.match(/^([^:\t]+?)\s*[:\t]\s*(.+)$/)||r.match(/^(\S+(?: \S+)?)\s{2,}(.+)$/);if(x)o.push(x[1].trim()+": "+x[2].trim())});return o.join("\n")}
+function nextN(n){var L=filt(),i=0;for(;i<L.length;i++)if(L[i].n==n)break;for(var j=i+1;j<L.length;j++)if(!lo(L[j].n,S.m))return L[j].n;return null}
+async function saveLO(n,nx){if(!DB)return;var m=S.m,g=function(k){return document.getElementById(k)},st=[];for(var i=0;i<6;i++)st.push(parseInt(g("sl"+i).value,10)||0);
+ var doc={m:m,n:n,t:edT,a:parseLO(g("la").value),code:g("lc").value.trim(),by:g("lb").value.trim(),img:edImg,st:st};
+ try{await DB.doc("loadouts/"+m+"__"+slug(n)).set(doc);LO[m+"|"+n]=doc;snd("ok");render();if(nx){var nn=nextN(n);if(nn){open(sheet(nn));return}}document.getElementById("sheet").innerHTML=sheet(n)}catch(e){var b=g("sv");if(b)b.textContent="Save failed"}}
+async function upl(inp){var f=inp.files[0];if(!f||!AS)return;var o=document.getElementById("imgs");o.textContent="Uploading…";try{var r=await AS.upload(f);edImg=r.id;o.textContent="Image attached"}catch(e){o.textContent="Upload failed"}}
+async function addW(){var nm=document.getElementById("nw").value.trim(),c=parseInt(document.getElementById("nc").value,10);if(!nm||!DB)return;try{await DB.doc("weapons/"+slug(nm)).set({n:nm,c:c});snd("ok")}catch(e){}}
+function addCard(){if(!(OWNER&&DB))return"";var h='<div class="card"><b>Add a weapon (owner)</b><input class="in" id="nw" placeholder="Weapon name"><select class="in" id="nc">';CATS.forEach(function(c,i){h+='<option value="'+i+'">'+c[0]+'</option>'});return h+'</select><div style="margin-top:10px"><button class="cta" data-a="addw">Add</button></div></div>'}
+function sheet(n){var m=S.m,t=tier(n,m),l=lo(n,m),ed=OWNER&&DB,en=esc(n);edT=(l&&l.t)||DEFT[m+"|"+n]||"";edImg=(l&&l.img)||"";
+ var h='<div class="sh"><span class="ico">'+SIL+'</span><h2>'+en+(NEWW.indexOf(n)>=0?'<span class="new">NEW</span>':'')+'</h2><button class="x" data-a="close" aria-label="Close">✕</button></div>';
+ h+='<div class="seg" data-v="'+m+'"><i></i><button data-a="mode2" data-n="'+en+'" data-v="MP" class="'+(m=="MP"?'on':'')+'">Multiplayer</button><button data-a="mode2" data-n="'+en+'" data-v="BR" class="'+(m=="BR"?'on':'')+'">Battle Royale</button></div>';
+ h+='<div style="display:flex;align-items:center;gap:10px"><span class="tier t'+t+'" style="width:48px;height:48px;font-size:22px">'+(t=="_"?"?":t)+'</span><span style="color:var(--sub);font-size:13px">'+({S:"Absolute meta",A:"Meta",B:"Contender",C:"Average",F:"Trash"}[t]||"Unrated")+'</span></div>';
+ if(l&&l.img)h+='<img src="'+esc(imgSrc(l.img))+'" alt="Loadout card" style="width:100%;border-radius:14px;margin-top:12px">';
+ h+='<div class="h2">BEST LOADOUT</div>';
+ if(l&&l.a){l.a.split("\n").forEach(function(r){var p=r.split(":");if(p.length>1)h+='<div class="slot"><span>'+esc(p[0])+'</span><b>'+esc(p.slice(1).join(":").trim())+'</b></div>'});
+  if(l.code)h+='<div class="code"><span>'+esc(l.code)+'</span><button class="cta" data-a="copy" data-v="'+esc(l.code)+'">Copy</button></div>';if(l.by)h+='<p class="note">Loadout by '+esc(l.by)+'</p>'}
+ else h+='<p class="note">No loadout added for this mode yet.</p>';
+ h+='<div class="h2">STATS</div>';STATN.forEach(function(x,i){var v=(l&&l.st&&l.st[i])||0;h+='<div class="sty"><span>'+x+'</span><div style="height:8px;border-radius:6px;background:var(--card2)"><div style="height:8px;border-radius:6px;background:var(--ac);width:'+v+'%"></div></div></div>'});
+ if(ed){h+='<details style="margin-top:16px"'+(l&&l.a?'':' open')+'><summary style="color:var(--ac);padding:8px 0">'+(l&&l.a?'Edit':'Add')+' loadout (owner only)</summary><div style="display:flex;gap:8px;margin-top:6px">';
+  ["S","A","B","C","F"].forEach(function(k){h+='<button class="tier t'+k+' tb" data-a="tier" data-v="'+k+'" data-n="'+en+'" style="width:44px;height:44px;'+(edT==k?'outline:3px solid var(--tx)':'opacity:.55')+'">'+k+'</button>'});
+  h+='</div><textarea id="la" rows="6" placeholder="Paste the attachment list from the card">'+esc(l?l.a:"")+'</textarea><input class="in" id="lc" placeholder="Loadout code" value="'+esc(l&&l.code||"")+'"><input class="in" id="lb" placeholder="Credit, e.g. @shafi" value="'+esc(l&&l.by||"")+'">';
+  if(AS)h+='<label style="display:block;margin-top:10px;color:var(--sub);font-size:13px">Card screenshot <input type="file" id="imgf" accept="image/*"></label><span id="imgs" style="color:var(--ac);font-size:12px">'+(edImg?"Image attached":"")+'</span>';
+  STATN.forEach(function(x,i){h+='<div class="sty"><span>'+x+'</span><input type="range" min="0" max="100" id="sl'+i+'" value="'+((l&&l.st&&l.st[i])||0)+'"></div>'});
+  h+='<div style="display:flex;gap:8px;margin-top:12px"><button class="cta" id="sv" data-a="savelo" data-n="'+en+'">Save</button><button class="cta" data-a="savenext" data-n="'+en+'">Save and next</button></div></details>'}
+ else if(OWNER)h+='<p class="note">Saving is unavailable in this view.</p>';
+ return h}
+function open(h){var s=document.getElementById("sheet");s.innerHTML=h;document.getElementById("ov").className="ov on";s.className="sheet on";snd("open")}
+function closeS(){document.getElementById("ov").className="ov";document.getElementById("sheet").className="sheet";snd("close")}
+function settings(){var h='<div class="sh"><h2>Settings</h2><button class="x" data-a="close" aria-label="Close">✕</button></div><div class="h2">ACCENT</div><div class="swc">';[["lime","#8bd34a"],["gold","#f7d84a"],["purple","#b57bff"],["blue","#4da8ff"]].forEach(function(a){h+='<button class="sw'+(S.acc==a[0]?' on':'')+'" style="background:'+a[1]+'" data-a="acc" data-v="'+a[0]+'" aria-label="'+a[0]+'"></button>'});
+ h+='</div><div class="h2">APPEARANCE</div><div class="seg" data-v="'+(S.md=="dark"?"MP":"BR")+'"><i></i><button data-a="md" data-v="dark" class="'+(S.md=="dark"?'on':'')+'">Dark</button><button data-a="md" data-v="light" class="'+(S.md=="light"?'on':'')+'">Light</button></div>';
+ h+=(HAS?'':pinUI())+'<div class="h2">PREFERENCES</div>'+(OWNER&&HAS?'<p class="note">Owner mode is on. You can edit loadouts.</p>':'')+'<div class="slot"><span>UI sounds</span><button class="cta" data-a="snd">'+(S.snd?"On":"Off")+'</button></div><div class="slot"><span>Reduce motion</span><button class="cta" data-a="rm">'+(S.rm?"On":"Off")+'</button></div><div class="slot"><span>Reset all saved data</span><button class="cta" style="background:#ff5a6e" data-a="reset">Reset</button></div>';return h}
+document.addEventListener("click",function(e){var t=e.target.closest("[data-a]");if(!t)return;var a=t.getAttribute("data-a"),n=t.getAttribute("data-n"),i=parseInt(t.getAttribute("data-i"),10),v=t.getAttribute("data-v");
+ if(a!="stat"&&a!="tgt"&&a!="close")snd("tap");
+ if(a=="mode"){S.m=v;save();render()}
+ else if(a=="mode2"){S.m=v;save();document.getElementById("sheet").innerHTML=sheet(n);render()}
+ else if(a=="view"){view=v;render()}
+ else if(a=="cat"){cat=parseInt(v,10);render()}
+ else if(a=="open"){open(sheet(n))}
+ else if(a=="close"){closeS()}
+ else if(a=="tier"){edT=v;[].forEach.call(document.querySelectorAll(".tb"),function(b){var on=b.getAttribute("data-v")==v;b.style.outline=on?"3px solid var(--tx)":"none";b.style.opacity=on?"1":".55"})}
+ else if(a=="copy"){try{if(window.Android&&Android.copy)Android.copy(v);else navigator.clipboard.writeText(v);t.textContent="Copied"}catch(x){t.textContent="Copy manually"}snd("ok")}
+ else if(a=="savelo"||a=="savenext"){saveLO(n,a=="savenext")}
+ else if(a=="addw"){addW()}
+ else if(a=="gold"){S.g[S.m+"|"+n]=!gold(n);save();render()}
+ else if(a=="inc"||a=="dec"){var wx=ALL.filter(function(x){return x.n==n})[0];if(!wx||!pre(wx))return;S.p[key(n,i)]=Math.max(0,Math.min(cur(n,i)+(a=="inc"?1:-1),tgt(n,i)));save();render()}
+ else if(a=="settings"){open(settings())}
+ else if(a=="popt"){var kk=t.getAttribute("data-k");S.prof[kk]=v;if(kk=="mode"&&(v=="MP"||v=="BR"))S.m=v;save();render()}
+ else if(a=="psave"){save();t.textContent="Saved ✓";snd("ok");setTimeout(function(){t.textContent="Save profile"},1400)}
+ else if(a=="padd"){var l1=document.getElementById("cl").value.trim(),c1=document.getElementById("cc").value.trim();if(!c1)return;S.prof.codes.push({l:l1||"Loadout",c:c1});save();render();snd("ok")}
+ else if(a=="pdel"){S.prof.codes.splice(i,1);save();render()}
+ else if(a=="pshare"){var P=S.prof,tx="@"+(P.name||"player")+(P.uid?" · UID "+P.uid:"")+"\n"+(P.ver||"")+(P.reg?" · "+P.reg:"")+(P.dev?" · "+P.dev:"")+(P.main?"\nMain loadout: "+P.main:"")+(P.sens?"\nSensitivity: "+P.sens:"")+(P.hud?"\nHUD: "+P.hud:"");try{if(window.Android&&Android.copy)Android.copy(tx);else navigator.clipboard.writeText(tx);t.textContent="Copied"}catch(x){t.textContent="Copy failed"}snd("ok")}
+ else if(a=="pnp"){pi=(pi+PATCH.length-1)%PATCH.length;render()}
+ else if(a=="pnn"){pi=(pi+1)%PATCH.length;render()}
+ else if(a=="unlock"){var pv=document.getElementById("pin").value;if(!pv)return;if(!S.pin){S.pin=pv;save();OWNER=true}else if(pv==S.pin)OWNER=true;document.getElementById("sheet").innerHTML=settings();render()}
+ else if(a=="lock"){OWNER=false;document.getElementById("sheet").innerHTML=settings();render()}
+ else if(a=="exp"){var ob={};Object.keys(LO).forEach(function(k){var d=LO[k],c={};for(var f in d)if(f!="img")c[f]=d[f];ob["loadouts/"+d.m+"__"+slug(d.n)]=c});DBW.forEach(function(w){ob["weapons/"+slug(w.n)]={n:w.n,c:w.c}});document.getElementById("sheet").insertAdjacentHTML("beforeend",'<textarea readonly rows="8" onfocus="this.select()">'+esc(JSON.stringify(ob))+'</textarea><p class="note">Copy all of this and send it to Claude to bake it into the next release.</p>')}
+ else if(a=="acc"){S.acc=v;theme();save();document.getElementById("sheet").innerHTML=settings()}
+ else if(a=="md"){S.md=v;theme();save();document.getElementById("sheet").innerHTML=settings()}
+ else if(a=="snd"){S.snd=!S.snd;save();document.getElementById("sheet").innerHTML=settings()}
+ else if(a=="rm"){S.rm=!S.rm;theme();save();document.getElementById("sheet").innerHTML=settings()}
+ else if(a=="reset"){S={m:"MP",acc:"lime",md:"dark",snd:true,tier:{},lo:{},st:{},p:{},t:{},g:{},prof:{mode:"MP",ver:"Global",reg:"",codes:[]}};save();theme();closeS();render()}
+});
+document.addEventListener("input",function(e){var t=e.target;if(t.getAttribute("data-a")=="pf"){var kk=t.getAttribute("data-k"),vv=t.value;if(kk=="uid"){vv=vv.replace(/\D/g,"");if(t.value!=vv)t.value=vv}S.prof[kk]=vv;save();return}
+ if(t.id=="q"){q=t.value;document.getElementById("list").innerHTML=view=="meta"?metaList():camoList();return}
+});
+document.addEventListener("change",function(e){var t=e.target;if(t.id=="imgf"){upl(t);return}if(t.id=="pic"){if(t.files[0])shrink(t.files[0],256,.7).then(function(d){S.prof.pic=d;save();render()});return}if(t.getAttribute("data-a")=="tgt"){var v=parseInt(t.value,10);if(v>0){S.t[key(t.getAttribute("data-n"),parseInt(t.getAttribute("data-i"),10))]=v;save();render()}}});
+(async function(){try{var c=window.claude,db;
+ if(HAS){var u=await c.use("user");OWNER=u?await u.isOwner():false;AS=await c.use("assets");db=await c.use("db")}else{db=localDB();AS=localAS}
+ if(!db){render();return}DB=db;
+ db.collection("loadouts").onSnapshot(function(sn){LO={};sn.docs.forEach(function(d){var v=d.data();if(v&&v.n)LO[v.m+"|"+v.n]=v});render()});
+ db.collection("weapons").onSnapshot(function(sn){DBW=[];sn.docs.forEach(function(d){var v=d.data();if(v&&v.n)DBW.push({n:v.n,c:v.c})});rebuild();render()})}catch(e){}})();
+var tx0=0;document.addEventListener("touchstart",function(e){tx0=e.touches[0].clientX},{passive:true});
+document.addEventListener("touchend",function(e){if(view!="patch"||document.getElementById("sheet").className.indexOf("on")>=0)return;var dx=e.changedTouches[0].clientX-tx0;if(Math.abs(dx)>60){pi=dx<0?(pi+1)%PATCH.length:(pi+PATCH.length-1)%PATCH.length;render()}},{passive:true});
+render();
+</script>
+</body>
+</html>
